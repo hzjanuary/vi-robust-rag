@@ -1,0 +1,110 @@
+{
+  "provenance": {
+    "model": {
+      "id": "intfloat/multilingual-e5-small",
+      "expected_revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+      "sha256": {
+        "model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "packages": {
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.23.3",
+        "numpy": "2.4.6"
+      },
+      "device": "cpu",
+      "threads": 2,
+      "max_tokens": 512,
+      "batch": 8
+    },
+    "data_fingerprints": {
+      "documents.jsonl": "17c694375a6e939fa49e08ab588563657eb73ef39768809b5703607afa938c54",
+      "queries.jsonl": "8302eab423b518cda4fe13dc95139cec82466ee71e54dcbecddcf349b2f75c9c"
+    },
+    "query_count": 10,
+    "corpus_count": 2490,
+    "cases": 40,
+    "unique_candidates": 294,
+    "candidate_fingerprint": "589ec18d837fcc27f46c6ba3ecec91b9fa5c4f033145e6591728a33b212731e5",
+    "candidate_depth": 20,
+    "candidate_method": "lexical_rrf",
+    "rrf_constant": 60,
+    "seed": 431,
+    "selection": "first 10 sorted judged query IDs",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "candidate_embedding_ms": 89441.095681,
+    "status": "measured_frozen_e5",
+    "latency_scope": "one warm query encoding and reranking; excludes lexical retrieval and candidate embedding",
+    "source": {
+      "dataset": "mteb/VieQuADRetrieval",
+      "expected_revision": "1700b6dc1c2d9415fcb6f0350b9493db825e2337",
+      "input_sha256": {
+        "corpus": "2b26c40f27871d97f78909f1828746abbedde1db1b93edd22b2bc32f3d59848a",
+        "queries": "52ca4bfb6430921bd80f3792f9c446b4daa3f8e34612be3de6644f987126acf4",
+        "qrels": "577151f1bb63872bc5ccedb35da30d1fdc6f078745e0cd8a2648bd23f70478b6"
+      },
+      "documents": 2490,
+      "queries": 40,
+      "excluded_unjudged": 0
+    }
+  },
+  "rows": [
+    {
+      "variant": "clean",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.4237197712769296,
+      "recall_20": 0.45,
+      "rerank_p95_ms": null
+    },
+    {
+      "variant": "clean",
+      "method": "frozen_e5",
+      "ndcg_5": 0.4146015174679104,
+      "recall_20": 0.45,
+      "rerank_p95_ms": 35.94820484999999
+    },
+    {
+      "variant": "diacritics",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.3624050520003838,
+      "recall_20": 0.45,
+      "rerank_p95_ms": null
+    },
+    {
+      "variant": "diacritics",
+      "method": "frozen_e5",
+      "ndcg_5": 0.20294020804870688,
+      "recall_20": 0.45,
+      "rerank_p95_ms": 37.415069599999995
+    },
+    {
+      "variant": "typo",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.3980725016207015,
+      "recall_20": 0.45,
+      "rerank_p95_ms": null
+    },
+    {
+      "variant": "typo",
+      "method": "frozen_e5",
+      "ndcg_5": 0.4532867981913646,
+      "recall_20": 0.45,
+      "rerank_p95_ms": 43.38248244999998
+    },
+    {
+      "variant": "ocr",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.31253163553457247,
+      "recall_20": 0.45,
+      "rerank_p95_ms": null
+    },
+    {
+      "variant": "ocr",
+      "method": "frozen_e5",
+      "ndcg_5": 0.4862672068313529,
+      "recall_20": 0.45,
+      "rerank_p95_ms": 42.26954914999999
+    }
+  ]
+}

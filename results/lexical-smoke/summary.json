@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "data_fingerprints": {
+      "documents.jsonl": "b090f299844cb8fbb80fec15231510b4dfb5827bc0422e6d22eabf54a737ae71",
+      "queries.jsonl": "26728330d298de16ae6403257fc97d3bf8a5c14d4e6711105e44228c2dfa64a1"
+    },
+    "documents": 64,
+    "queries": 16,
+    "seed": 431,
+    "depth": 20,
+    "rrf_constant": 60,
+    "repeats": 5,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "latency_scope": "warm retrieval at depth 20; excludes index creation and metrics"
+  },
+  "rows": [
+    {
+      "variant": "clean",
+      "method": "bm25",
+      "ndcg_5": 0.787128869437265,
+      "recall_20": 0.96875,
+      "p95_ms": 0.04211909999999999
+    },
+    {
+      "variant": "clean",
+      "method": "folded_bm25",
+      "ndcg_5": 0.7828564457705516,
+      "recall_20": 0.96875,
+      "p95_ms": 0.07081844999999996
+    },
+    {
+      "variant": "clean",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.7961744122932454,
+      "recall_20": 0.96875,
+      "p95_ms": 0.2759734
+    },
+    {
+      "variant": "diacritics",
+      "method": "bm25",
+      "ndcg_5": 0.3028116040029747,
+      "recall_20": 0.53125,
+      "p95_ms": 0.04836949999999998
+    },
+    {
+      "variant": "diacritics",
+      "method": "folded_bm25",
+      "ndcg_5": 0.7828564457705516,
+      "recall_20": 0.96875,
+      "p95_ms": 0.08389789999999997
+    },
+    {
+      "variant": "diacritics",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.6558061712203206,
+      "recall_20": 0.9375,
+      "p95_ms": 0.14003305
+    },
+    {
+      "variant": "typo",
+      "method": "bm25",
+      "ndcg_5": 0.793787852698612,
+      "recall_20": 0.9375,
+      "p95_ms": 0.06572654999999994
+    },
+    {
+      "variant": "typo",
+      "method": "folded_bm25",
+      "ndcg_5": 0.7804698861759182,
+      "recall_20": 0.9375,
+      "p95_ms": 0.0755292
+    },
+    {
+      "variant": "typo",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.7979892033667301,
+      "recall_20": 0.9375,
+      "p95_ms": 0.21962834999999997
+    },
+    {
+      "variant": "ocr",
+      "method": "bm25",
+      "ndcg_5": 0.8001407407926586,
+      "recall_20": 0.9375,
+      "p95_ms": 0.06348965
+    },
+    {
+      "variant": "ocr",
+      "method": "folded_bm25",
+      "ndcg_5": 0.7816631659732348,
+      "recall_20": 0.90625,
+      "p95_ms": 0.10116934999999994
+    },
+    {
+      "variant": "ocr",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.7964898284021131,
+      "recall_20": 0.90625,
+      "p95_ms": 0.18978929999999994
+    }
+  ]
+}

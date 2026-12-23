@@ -1,0 +1,121 @@
+{
+  "provenance": {
+    "data_fingerprints": {
+      "documents.jsonl": "17c694375a6e939fa49e08ab588563657eb73ef39768809b5703607afa938c54",
+      "queries.jsonl": "8302eab423b518cda4fe13dc95139cec82466ee71e54dcbecddcf349b2f75c9c"
+    },
+    "documents": 2490,
+    "queries": 40,
+    "seed": 431,
+    "depth": 20,
+    "rrf_constant": 60,
+    "repeats": 5,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "latency_scope": "warm retrieval at depth 20; excludes index creation and metrics",
+    "source": {
+      "dataset": "mteb/VieQuADRetrieval",
+      "expected_revision": "1700b6dc1c2d9415fcb6f0350b9493db825e2337",
+      "input_sha256": {
+        "corpus": "2b26c40f27871d97f78909f1828746abbedde1db1b93edd22b2bc32f3d59848a",
+        "queries": "52ca4bfb6430921bd80f3792f9c446b4daa3f8e34612be3de6644f987126acf4",
+        "qrels": "577151f1bb63872bc5ccedb35da30d1fdc6f078745e0cd8a2648bd23f70478b6"
+      },
+      "documents": 2490,
+      "queries": 40,
+      "excluded_unjudged": 0
+    },
+    "pyarrow_converter_version": "25.0.1",
+    "source_code_base_commit": "ce689df5ffc15cd93e707a3314b85a4e6609ad6c",
+    "study_extensions": [
+      "virobust/folded_bm25.py"
+    ]
+  },
+  "rows": [
+    {
+      "variant": "clean",
+      "method": "bm25",
+      "ndcg_5": 0.49340618659663593,
+      "recall_20": 0.55,
+      "p95_ms": 2.871371549999999
+    },
+    {
+      "variant": "clean",
+      "method": "folded_bm25",
+      "ndcg_5": 0.47780492359654,
+      "recall_20": 0.525,
+      "p95_ms": 3.4762260499999993
+    },
+    {
+      "variant": "clean",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.4974474425637846,
+      "recall_20": 0.55,
+      "p95_ms": 6.643690749999998
+    },
+    {
+      "variant": "diacritics",
+      "method": "bm25",
+      "ndcg_5": 0.25583894482457886,
+      "recall_20": 0.375,
+      "p95_ms": 1.0121650499999995
+    },
+    {
+      "variant": "diacritics",
+      "method": "folded_bm25",
+      "ndcg_5": 0.47780492359654,
+      "recall_20": 0.525,
+      "p95_ms": 3.482849849999995
+    },
+    {
+      "variant": "diacritics",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.40134310968716363,
+      "recall_20": 0.525,
+      "p95_ms": 4.574884199999995
+    },
+    {
+      "variant": "typo",
+      "method": "bm25",
+      "ndcg_5": 0.486231610942843,
+      "recall_20": 0.575,
+      "p95_ms": 2.7028513999999992
+    },
+    {
+      "variant": "typo",
+      "method": "folded_bm25",
+      "ndcg_5": 0.4353782655114547,
+      "recall_20": 0.525,
+      "p95_ms": 3.6347703499999993
+    },
+    {
+      "variant": "typo",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.48288941064533475,
+      "recall_20": 0.55,
+      "p95_ms": 5.896890349999997
+    },
+    {
+      "variant": "ocr",
+      "method": "bm25",
+      "ndcg_5": 0.40432172880905887,
+      "recall_20": 0.525,
+      "p95_ms": 2.4875164999999986
+    },
+    {
+      "variant": "ocr",
+      "method": "folded_bm25",
+      "ndcg_5": 0.38066524929922363,
+      "recall_20": 0.475,
+      "p95_ms": 3.139054599999994
+    },
+    {
+      "variant": "ocr",
+      "method": "lexical_rrf",
+      "ndcg_5": 0.41092343187337366,
+      "recall_20": 0.5,
+      "p95_ms": 5.384664299999996
+    }
+  ]
+}

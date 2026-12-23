@@ -33,3 +33,11 @@ multilingual E5 uses the same benchmark and supports explicit CPU or CUDA encodi
 The synthetic smoke is not itself a public-dataset, pretrained-model, GPU, or actual OCR evaluation. A separate [measured native VieQuAD pilot](results/viequad-colab-cpu/table.md) used 40 validation queries over all 2,490 passages on CPU. BM25 led on clean queries; the hybrid reranker retained more nDCG under accent loss (0.353 versus BM25 0.256), at a latency cost. This is a small sorted-ID subset, not a leaderboard result. MIRACL has no Vietnamese split; the external Vietnamese recipe uses
 MTEB VieQuADRetrieval. [MIT](LICENSE) covers this code and the original fixture,
 not third-party datasets or weights, none of which are included.
+
+## Lexical folding ablation
+
+A separate [measured native VieQuAD lexical ablation](results/viequad-lexical-cpu/table.md)
+compares accent-preserving BM25, symmetric folded BM25, and fusion over the same
+40-query pilot. Under accent loss, nDCG@5 was 0.256, 0.478, and 0.401 respectively;
+clean performance remained 0.493, 0.478, and 0.497. These are exploratory CPU
+results, not a trained model or leaderboard result. See [replay instructions](docs/lexical-ablation.md).

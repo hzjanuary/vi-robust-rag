@@ -1,9 +1,8 @@
 # Frozen multilingual E5 fixed-candidate comparison
 
-**Status: lexical preflight measured; neural inference not yet run.**
+**Status: full-precision frozen E5 CPU inference measured on Colab.**
 The [preflight table](../results/viequad-e5-preflight/table.md) records actual
-baseline quality and provenance. A bounded graph download failed before any
-model bytes were received. There are no E5 performance claims.
+baseline quality and provenance. The initial development-host download was blocked; the identical pinned graph and tokenizer subsequently downloaded and passed both SHA-256 checks on a Colab CPU runtime.
 
 ## Protocol
 
@@ -66,3 +65,16 @@ exposing AVX2 but not AVX512F or AVX512 VNNI. Compatibility was not assumed or
 tested. Treat this as a separate quantized experiment on suitable hardware,
 not an equivalent replacement for full-precision scores. BGE reranker-v2-m3
 remains a separate 2.27 GB cross-encoder, not attempted on this host.
+
+## Measured full-precision Colab CPU run (2026-12-23)
+
+[Complete observed JSON](../results/viequad-e5-colab/summary.json) records 10 queries × 4 variants, 294 unique passages and the unchanged fixed-candidate fingerprint `589ec18d837fcc27f46c6ba3ecec91b9fa5c4f033145e6591728a33b212731e5`. No GPU or HF credential was used. All public input/model SHA-256 checks matched, and the fixed-pool assertion passed.
+
+| Variant | Lexical RRF nDCG@5 | E5 nDCG@5 | E5 p95 (ms) |
+| --- | ---: | ---: | ---: |
+| clean | 0.42372 | 0.41460 | 35.95 |
+| diacritics | 0.36241 | 0.20294 | 37.42 |
+| typo | 0.39807 | 0.45329 | 43.38 |
+| ocr | 0.31253 | 0.48627 | 42.27 |
+
+Recall@20 remains 0.45 in all conditions by design. Passage encoding took 89.44 s (294 unique passages). Warm query time excludes candidate encoding and lexical retrieval. E5 improves synthetic OCR and typo ordering, but reduces accent-loss and slightly reduces clean quality. The sample is small and exploratory, not evidence of universal superiority. A hybrid policy needs a separate, predeclared set and sound validation; no fine-tuning or default production change is justified by these ten queries alone.

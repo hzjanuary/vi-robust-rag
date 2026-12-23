@@ -68,5 +68,4 @@ The three exact pinned Parquet links and columns were confirmed from the publish
 card and repository tree. An HTTPS resolved-file attempt from the development VM
 timed out (curl exit 28). A bounded direct retry against the exact qrels URL and a
 one-row official datasets-server request failed DNS resolution (curl exit 6).
-The converter is tested against matching local schema fixtures, not labeled as a
-successful download or full evaluation. The notebook defaults to the offline smoke.
+The original development-VM verification used local schema fixtures. On 2026-12-23 a separate Colab CPU pilot successfully fetched the pinned Parquets, installed PyArrow 26.0.1, converted 40 sorted validation query IDs against the full 2,490-passage corpus and ran all paired methods. See [the measured aggregate table](../results/viequad-colab-cpu/table.md). No pretrained encoder or GPU was used; this is not a full evaluation. The notebook still defaults to the offline smoke.

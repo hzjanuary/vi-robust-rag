@@ -30,7 +30,6 @@ multilingual E5 uses the same benchmark and supports explicit CPU or CUDA encodi
 
 [Metrics and limitations](docs/method.md) · [Pinned external data/model recipes](docs/data.md) · [Colab notebook](notebooks/paired_vietnamese_retrieval.ipynb)
 
-The synthetic smoke is not a public-dataset, pretrained-model, GPU, or actual OCR
-evaluation. MIRACL has no Vietnamese split; the external Vietnamese recipe uses
+The synthetic smoke is not itself a public-dataset, pretrained-model, GPU, or actual OCR evaluation. A separate [measured native VieQuAD pilot](results/viequad-colab-cpu/table.md) used 40 validation queries over all 2,490 passages on CPU. BM25 led on clean queries; the hybrid reranker retained more nDCG under accent loss (0.353 versus BM25 0.256), at a latency cost. This is a small sorted-ID subset, not a leaderboard result. MIRACL has no Vietnamese split; the external Vietnamese recipe uses
 MTEB VieQuADRetrieval. [MIT](LICENSE) covers this code and the original fixture,
 not third-party datasets or weights, none of which are included.

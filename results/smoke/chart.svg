@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-labelledby="title desc">
+<title id="title">Vietnamese retrieval results (nDCG@3)</title>
+<desc id="desc">Four retrieval methods across four Vietnamese query conditions.</desc>
+<rect width="820" height="390" rx="16" fill="#f7fafc"/>
+<g font-family="Arial,sans-serif" fill="#233245">
+<text x="35" y="38" font-size="23" font-weight="700">Vietnamese retrieval under query noise · nDCG@3</text>
+<text x="35" y="64" font-size="15">Synthetic smoke · 16 queries · 64 passages · CPU encoding</text>
+<line x1="66" y1="295" x2="790" y2="295" stroke="#d3dce5"/>
+<text x="53" y="299" text-anchor="end" font-size="13">0.00</text>
+<line x1="66" y1="244" x2="790" y2="244" stroke="#d3dce5"/>
+<text x="53" y="248" text-anchor="end" font-size="13">0.25</text>
+<line x1="66" y1="193" x2="790" y2="193" stroke="#d3dce5"/>
+<text x="53" y="197" text-anchor="end" font-size="13">0.50</text>
+<line x1="66" y1="141" x2="790" y2="141" stroke="#d3dce5"/>
+<text x="53" y="145" text-anchor="end" font-size="13">0.75</text>
+<line x1="66" y1="90" x2="790" y2="90" stroke="#d3dce5"/>
+<text x="53" y="94" text-anchor="end" font-size="13">1.00</text>
+<rect x="89" y="141" width="26" height="154" rx="4" fill="#2f72b7"><title>bm25: 0.751</title></rect>
+<rect x="121" y="164" width="26" height="131" rx="4" fill="#087d72"><title>dense: 0.638</title></rect>
+<rect x="153" y="133" width="26" height="162" rx="4" fill="#9954a6"><title>hybrid: 0.789</title></rect>
+<rect x="185" y="134" width="26" height="161" rx="4" fill="#b95420"><title>rerank: 0.785</title></rect>
+<text x="149" y="321" text-anchor="middle" font-size="14">Clean</text>
+<rect x="266" y="248" width="26" height="47" rx="4" fill="#2f72b7"><title>bm25: 0.231</title></rect>
+<rect x="298" y="164" width="26" height="131" rx="4" fill="#087d72"><title>dense: 0.638</title></rect>
+<rect x="330" y="182" width="26" height="113" rx="4" fill="#9954a6"><title>hybrid: 0.550</title></rect>
+<rect x="362" y="156" width="26" height="139" rx="4" fill="#b95420"><title>rerank: 0.677</title></rect>
+<text x="326" y="321" text-anchor="middle" font-size="14">No diacritics</text>
+<rect x="443" y="141" width="26" height="154" rx="4" fill="#2f72b7"><title>bm25: 0.751</title></rect>
+<rect x="475" y="165" width="26" height="130" rx="4" fill="#087d72"><title>dense: 0.632</title></rect>
+<rect x="507" y="134" width="26" height="161" rx="4" fill="#9954a6"><title>hybrid: 0.784</title></rect>
+<rect x="539" y="134" width="26" height="161" rx="4" fill="#b95420"><title>rerank: 0.787</title></rect>
+<text x="503" y="321" text-anchor="middle" font-size="14">Adjacent typo</text>
+<rect x="620" y="140" width="26" height="155" rx="4" fill="#2f72b7"><title>bm25: 0.757</title></rect>
+<rect x="652" y="166" width="26" height="129" rx="4" fill="#087d72"><title>dense: 0.630</title></rect>
+<rect x="684" y="138" width="26" height="157" rx="4" fill="#9954a6"><title>hybrid: 0.765</title></rect>
+<rect x="716" y="137" width="26" height="158" rx="4" fill="#b95420"><title>rerank: 0.769</title></rect>
+<text x="680" y="321" text-anchor="middle" font-size="14">Simulated OCR</text>
+<rect x="97" y="348" width="16" height="16" rx="3" fill="#2f72b7"/><text x="120" y="362" font-size="14">bm25</text>
+<rect x="263" y="348" width="16" height="16" rx="3" fill="#087d72"/><text x="286" y="362" font-size="14">dense</text>
+<rect x="429" y="348" width="16" height="16" rx="3" fill="#9954a6"/><text x="452" y="362" font-size="14">hybrid</text>
+<rect x="595" y="348" width="16" height="16" rx="3" fill="#b95420"/><text x="618" y="362" font-size="14">rerank</text>
+</g></svg>

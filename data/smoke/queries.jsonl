@@ -1,0 +1,16 @@
+{"id": "q-rain", "text": "Bể chứa nước mưa ở trường lấy nước từ đâu?", "qrels": {"rain-a": 2, "rain-b": 1, "rain-c": 0, "rain-d": 0}}
+{"id": "q-rice", "text": "Làm sao giữ lúa giống khỏi bị ẩm trong kho?", "qrels": {"rice-a": 2, "rice-b": 1, "rice-c": 0, "rice-d": 0}}
+{"id": "q-bridge", "text": "Cầu tre qua rạch chỉ cho người đi bộ vào lúc nào?", "qrels": {"bridge-a": 2, "bridge-b": 1, "bridge-c": 0, "bridge-d": 0}}
+{"id": "q-library", "text": "Mượn sách thư viện nhỏ cần giữ thẻ bao lâu?", "qrels": {"library-a": 2, "library-b": 1, "library-c": 0, "library-d": 0}}
+{"id": "q-orchid", "text": "Lan con cần ánh sáng trực tiếp hay bóng râm?", "qrels": {"orchid-a": 2, "orchid-b": 1, "orchid-c": 0, "orchid-d": 0}}
+{"id": "q-boat", "text": "Thuyền chở phân bón bốc hàng tại bến nào?", "qrels": {"boat-a": 2, "boat-b": 1, "boat-c": 0, "boat-d": 0}}
+{"id": "q-dye", "text": "Dùng nguyên liệu gì nhuộm vải màu vàng ở xưởng?", "qrels": {"dye-a": 2, "dye-b": 1, "dye-c": 0, "dye-d": 0}}
+{"id": "q-clock", "text": "Đồng hồ điện tử của trạm báo sai giờ vì sao?", "qrels": {"clock-a": 2, "clock-b": 1, "clock-c": 0, "clock-d": 0}}
+{"id": "q-salt", "text": "Ruộng muối được thu hoạch khi mặt ô kết tinh ra sao?", "qrels": {"salt-a": 2, "salt-b": 1, "salt-c": 0, "salt-d": 0}}
+{"id": "q-fish", "text": "Ao giống thay nước khi độ đục tăng như thế nào?", "qrels": {"fish-a": 2, "fish-b": 1, "fish-c": 0, "fish-d": 0}}
+{"id": "q-drum", "text": "Lớp múa mượn trống lễ vào ngày nào?", "qrels": {"drum-a": 2, "drum-b": 1, "drum-c": 0, "drum-d": 0}}
+{"id": "q-scan", "text": "Bản quét sổ lưu trữ được đặt tên theo quy tắc nào?", "qrels": {"scan-a": 2, "scan-b": 1, "scan-c": 0, "scan-d": 0}}
+{"id": "q-light", "text": "Đèn đọc ở phòng khánh tiết tự tắt sau mấy phút?", "qrels": {"light-a": 2, "light-b": 1, "light-c": 0, "light-d": 0}}
+{"id": "q-cocoa", "text": "Hạt ca cao lên men có được đảo mỗi ngày không?", "qrels": {"cocoa-a": 2, "cocoa-b": 1, "cocoa-c": 0, "cocoa-d": 0}}
+{"id": "q-roof", "text": "Mái nhà sách dùng gạch hay ngói để thoát nước?", "qrels": {"roof-a": 2, "roof-b": 1, "roof-c": 0, "roof-d": 0}}
+{"id": "q-calendar", "text": "Ngày nào đổi lịch lấy rác ở ngõ Vườn Cau?", "qrels": {"calendar-a": 2, "calendar-b": 1, "calendar-c": 0, "calendar-d": 0}}

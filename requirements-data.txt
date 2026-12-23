@@ -1,0 +1,4 @@
+# Only necessary for local conversion of optional Parquet input.
+# Patched CVE-2026-92287 and CVE-2026-111497; use NumPy 2.x if present.
+pyarrow==26.0.1
+numpy>=2,<3

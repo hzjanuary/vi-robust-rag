@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "data_fingerprints": {
+      "documents.jsonl": "b090f299844cb8fbb80fec15231510b4dfb5827bc0422e6d22eabf54a737ae71",
+      "queries.jsonl": "26728330d298de16ae6403257fc97d3bf8a5c14d4e6711105e44228c2dfa64a1"
+    },
+    "document_count": 64,
+    "query_count": 16,
+    "perturbed_queries": {
+      "clean": 0,
+      "diacritics": 16,
+      "typo": 16,
+      "ocr": 16
+    },
+    "seed": 431,
+    "k": 3,
+    "candidate_depth": 20,
+    "repeats": 3,
+    "dense_backend": {
+      "name": "signed_char_ngram_tfidf",
+      "dimensions": 256
+    },
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "index_build_ms": 219.458,
+    "latency_scope": "warm per-query end-to-end retrieval, including query encoding; excluding index setup and metrics"
+  },
+  "rows": [
+    {
+      "variant": "clean",
+      "method": "bm25",
+      "recall": 0.625,
+      "mrr": 0.8125,
+      "ndcg": 0.7508165613181617,
+      "p50_ms": 0.090951,
+      "p95_ms": 1.2966016499999984
+    },
+    {
+      "variant": "clean",
+      "method": "dense",
+      "recall": 0.59375,
+      "mrr": 0.7395833333333334,
+      "ndcg": 0.6381140568471741,
+      "p50_ms": 3.794117,
+      "p95_ms": 49.17537454999997
+    },
+    {
+      "variant": "clean",
+      "method": "hybrid",
+      "recall": 0.71875,
+      "mrr": 0.84375,
+      "ndcg": 0.7889338898824416,
+      "p50_ms": 4.701642,
+      "p95_ms": 122.73866524999998
+    },
+    {
+      "variant": "clean",
+      "method": "rerank",
+      "recall": 0.6875,
+      "mrr": 0.84375,
+      "ndcg": 0.7848347247061042,
+      "p50_ms": 63.8000205,
+      "p95_ms": 777.5764342499998
+    },
+    {
+      "variant": "diacritics",
+      "method": "bm25",
+      "recall": 0.28125,
+      "mrr": 0.2604166666666667,
+      "ndcg": 0.23094133571786,
+      "p50_ms": 0.051532,
+      "p95_ms": 1.1401457999999995
+    },
+    {
+      "variant": "diacritics",
+      "method": "dense",
+      "recall": 0.59375,
+      "mrr": 0.7395833333333334,
+      "ndcg": 0.6381140568471741,
+      "p50_ms": 6.4893925,
+      "p95_ms": 130.7012371
+    },
+    {
+      "variant": "diacritics",
+      "method": "hybrid",
+      "recall": 0.53125,
+      "mrr": 0.625,
+      "ndcg": 0.5502025044709875,
+      "p50_ms": 5.789201,
+      "p95_ms": 84.86585409999998
+    },
+    {
+      "variant": "diacritics",
+      "method": "rerank",
+      "recall": 0.59375,
+      "mrr": 0.7395833333333334,
+      "ndcg": 0.6766396660705349,
+      "p50_ms": 92.2630445,
+      "p95_ms": 1190.4007034999997
+    },
+    {
+      "variant": "typo",
+      "method": "bm25",
+      "recall": 0.625,
+      "mrr": 0.8125,
+      "ndcg": 0.7508165613181617,
+      "p50_ms": 0.0896535,
+      "p95_ms": 7.034989949999998
+    },
+    {
+      "variant": "typo",
+      "method": "dense",
+      "recall": 0.5625,
+      "mrr": 0.7395833333333334,
+      "ndcg": 0.6317611687531275,
+      "p50_ms": 3.360965,
+      "p95_ms": 131.25114055
+    },
+    {
+      "variant": "typo",
+      "method": "hybrid",
+      "recall": 0.71875,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.7844264440470233,
+      "p50_ms": 4.811634,
+      "p95_ms": 99.68556215
+    },
+    {
+      "variant": "typo",
+      "method": "rerank",
+      "recall": 0.71875,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.7866801669647324,
+      "p50_ms": 81.94600550000001,
+      "p95_ms": 1135.2963045
+    },
+    {
+      "variant": "ocr",
+      "method": "bm25",
+      "recall": 0.65625,
+      "mrr": 0.8125,
+      "ndcg": 0.7571694494122083,
+      "p50_ms": 0.071925,
+      "p95_ms": 2.819355749999997
+    },
+    {
+      "variant": "ocr",
+      "method": "dense",
+      "recall": 0.5625,
+      "mrr": 0.7291666666666666,
+      "ndcg": 0.6299157264944991,
+      "p50_ms": 4.39461,
+      "p95_ms": 66.74370874999997
+    },
+    {
+      "variant": "ocr",
+      "method": "hybrid",
+      "recall": 0.65625,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.7649594991058024,
+      "p50_ms": 5.5013185,
+      "p95_ms": 79.64240804999994
+    },
+    {
+      "variant": "ocr",
+      "method": "rerank",
+      "recall": 0.65625,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.7694669449412208,
+      "p50_ms": 52.326657,
+      "p95_ms": 599.2506844
+    }
+  ]
+}

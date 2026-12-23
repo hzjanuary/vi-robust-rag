@@ -1,0 +1,4 @@
+# Optional CPU-only ONNX experiment. Not required for lexical preflight or tests.
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy>=2,<3

@@ -16,4 +16,5 @@ jobs:
       - run: python -m virobust --k 3 --repeats 1 --output /tmp/virobust-smoke
         env:
           PYTHONHASHSEED: '0'
+      - run: python -m virobust.robust_lexical --data data/smoke --synthetic --repeats 1 --output /tmp/virobust-robust-smoke.json
       - run: python -m compileall -q virobust tests

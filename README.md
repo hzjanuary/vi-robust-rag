@@ -41,3 +41,19 @@ compares accent-preserving BM25, symmetric folded BM25, and fusion over the same
 40-query pilot. Under accent loss, nDCG@5 was 0.256, 0.478, and 0.401 respectively;
 clean performance remained 0.493, 0.478, and 0.497. These are exploratory CPU
 results, not a trained model or leaderboard result. See [replay instructions](docs/lexical-ablation.md).
+
+## New held-out query-repair comparison
+
+A [measured CPU study](results/viequad-passage-holdout-cpu/table.md) evaluates 80
+new positive-passage/query groups from pinned VieQuAD, excluding all groups
+connected to the original 40 queries. Six paired methods use the same full
+2,490-passage retrieval corpus. Conservative vocabulary-constrained repair
+improves OCR-like nDCG@5 from 0.3946 (folded BM25) and 0.4308 (lexical RRF) to
+0.4662, with OCR Recall@20 0.5375 and p95 retrieval latency 1.976 ms. It also
+beats folded BM25 on transposition typos, but not accent-preserving BM25.
+Clean nDCG is lower than the accent-preserving baseline. Sparse n-gram fusion
+offers higher recall at a significant latency and early-ranking cost.
+See [the frozen protocol](docs/robust-lexical-holdout.md) for split provenance,
+all six baselines, replay, and limitations. These are synthetic query-noise
+tests on disjoint groups of the same external corpus, not real OCR or a
+cross-corpus leaderboard.

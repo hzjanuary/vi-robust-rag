@@ -74,3 +74,37 @@ evaluation):
 
 The existing dataset attribution and downstream terms still apply; downloaded
 Parquets and converted content remain local and are not redistributed.
+
+## Optional descriptive uncertainty replay
+
+The original point estimates do not establish that a difference generalizes
+beyond these 80 queries. A separate, dependency-free reanalysis computes
+paired percentile bootstrap intervals for nDCG@5 and Recall@20 differences
+(10,000 resamples, seed 9173). It samples one unit per selected positive-passage
+group with replacement; repeated latency observations are **not** samples.
+For each query variant, the fixed contrasts are repair BM25 minus original
+BM25, folded BM25, and lexical RRF, and repair RRF minus repair BM25.
+
+    python -m virobust.holdout_uncertainty --data datasets_local/mteb/full \
+      --output datasets_local/mteb/holdout-uncertainty.json
+
+This replays the already disclosed 80 groups, not a new holdout. It refuses
+a different input fingerprint, source manifest, group selection, changed
+retrieval protocol, or any quality mean that differs from the checked-in
+reference by more than 1e-12. It exports aggregate paired differences,
+marginal percentile intervals and counts of improved/tied/worsened units;
+no question text, group identities or per-query metric values are exported.
+The intervals are descriptive, condition on this fixed candidate corpus, and
+are not adjusted for multiple comparisons. Shared corpus topics and
+unjudged relevance can still limit independence and external validity.
+No weights/defaults should be selected based on these intervals.
+
+The authored smoke fixture can confirm execution and deterministic statistical
+logic without any external downloads:
+
+    python -m virobust.holdout_uncertainty --data data/smoke --synthetic \
+      --output /tmp/holdout-uncertainty-smoke.json
+
+This fixture demonstration does not establish uncertainty on external data.
+The external reanalysis remains unmeasured until the exact pinned data can
+be replayed; no confidence interval results on VieQuAD are claimed here.

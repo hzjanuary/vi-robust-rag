@@ -59,8 +59,13 @@ and device. No pretrained or CUDA runs were completed for the checked-in smoke.
 - [ZD AI Lab Vietnamese_RAG](https://huggingface.co/datasets/sailor2/Vietnamese_RAG/blob/main/README.md)
   declares Apache-2.0 and aggregates translated and source-specific data. Upstream terms
   can differ. It is not redistributed or scored here.
-- [ViRE](https://github.com/dbqui1706/ViRE-RAG-Benchmark) is related Vietnamese evaluation
-  work. ViRobustRAG isolates paired query-noise effects without evaluating generations.
+- [ViRE (Nguyen and Quan, EACL Findings 2026)](https://aclanthology.org/2026.findings-eacl.110/)
+  and the [authors' evaluation toolkit](https://github.com/longstnguyen/ViRE)
+  compare retrieval across six domains and ten Vietnamese datasets. ViRobustRAG
+  instead isolates paired query-noise effects on one external corpus without
+  evaluating generations; neither cross-domain generalization nor directly
+  comparable benchmark scores are established here. The toolkit's code license
+  does not replace any underlying dataset terms.
 
 ### Verification status
 

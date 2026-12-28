@@ -108,3 +108,48 @@ logic without any external downloads:
 This fixture demonstration does not establish uncertainty on external data.
 The external reanalysis remains unmeasured until the exact pinned data can
 be replayed; no confidence interval results on VieQuAD are claimed here.
+
+## Descriptive quality–latency frontier (2026-12-28)
+
+The [frozen, unrounded 24-row aggregate](../results/viequad-passage-holdout-cpu/summary.json)
+permits a separate, post-hoc Pareto audit without downloading any question text.
+Within each condition, method A dominates B if A has at least as high nDCG@5
+and Recall@20, at most as high p95 retrieval latency, and strictly improves
+at least one of those metrics. Exact equality does not imply dominance. Using
+all six methods per condition:
+
+| Query condition | Non-dominated methods |
+| --- | --- |
+| clean | `bm25`, `repair_rrf` |
+| diacritics | `bm25`, `folded_bm25`, `lexical_rrf`, `repair_rrf` |
+| typo | `bm25`, `repair_rrf` |
+| ocr | `bm25`, `repair_bm25`, `repair_rrf` |
+
+For the synthetic OCR-like condition, repair BM25 dominates lexical RRF:
+nDCG@5 0.4661719 vs 0.4308015, Recall@20 0.5375 vs 0.51875, and observed
+p95 1.9761 vs 3.0709 ms. Original BM25 is faster but scores lower on both
+quality metrics; repair RRF increases recall at the cost of early precision
+and latency. Sparse n-gram alone is dominated in every condition, but that
+does not show it is useless as an input to the fusion method.
+
+Recompute the table from the archived JSON (Python standard library only):
+
+    import json
+    from pathlib import Path
+    rows = json.loads(Path("results/viequad-passage-holdout-cpu/summary.json").read_text())["rows"]
+    def dominates(a, b):
+        x = (a["ndcg_5"], a["recall_20"], -a["p95_ms"])
+        y = (b["ndcg_5"], b["recall_20"], -b["p95_ms"])
+        return all(i >= j for i, j in zip(x, y)) and any(i > j for i, j in zip(x, y))
+    for variant in dict.fromkeys(r["variant"] for r in rows):
+        group = [r for r in rows if r["variant"] == variant]
+        print(variant, [b["method"] for b in group if not any(dominates(a, b) for a in group)])
+
+The frontier uses the originally measured point estimates on one host under the
+fixed workload; it is not a mixed-query latency distribution, hardware guarantee,
+statistical interval, or new inference run. The condition labels are available
+for analytical grouping, not to the retrievers; this is not evidence for a
+production query router or a change in default methods. The exact pinned Parquet
+qrels download again timed out on its redirected HTTPS host on 2026-12-28;
+paired external uncertainty remains unmeasured. No repinning or substitution
+was performed.

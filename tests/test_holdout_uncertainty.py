@@ -5,7 +5,11 @@ import sys
 import tempfile
 import unittest
 
-from virobust.holdout_uncertainty import paired_interval, verify_scores
+from virobust.holdout_uncertainty import (
+    METRICS, REFERENCE, paired_interval, read_reference, verify_scores,
+)
+from virobust.noise import VARIANTS
+from virobust.robust_lexical import METHODS
 
 
 class UncertaintyTests(unittest.TestCase):
@@ -33,14 +37,54 @@ class UncertaintyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paired_interval(candidate, baseline)
 
+    @staticmethod
+    def complete_reference():
+        rows = [{"variant": variant, "method": method,
+                 "ndcg_5": .5, "recall_20": 1.}
+                for variant in VARIANTS for method in METHODS]
+        values = {(row["variant"], row["method"], metric): [row[metric]] * 2
+                  for row in rows for metric in METRICS}
+        return values, rows
+
     def test_reference_quality_mismatch_refused(self):
-        rows = [{"variant": "clean", "method": "bm25", "ndcg_5": .5, "recall_20": 1.}]
-        values = {("clean", "bm25", "ndcg_5"): [.5, .5],
-                  ("clean", "bm25", "recall_20"): [1., 1.]}
-        verify_scores(values, rows)
+        values, rows = self.complete_reference()
+        verify_scores(values, rows, 2)
         values["clean", "bm25", "ndcg_5"] = [0., 0.]
         with self.assertRaises(ValueError):
-            verify_scores(values, rows)
+            verify_scores(values, rows, 2)
+
+    def test_incomplete_or_duplicate_reference_refused(self):
+        values, rows = self.complete_reference()
+        for malformed in ([], rows[:-1], rows[:-1] + rows[:1], rows + rows[:1]):
+            with self.subTest(count=len(malformed)), self.assertRaises(ValueError):
+                verify_scores(values, malformed, 2)
+
+    def test_incomplete_replay_rejected(self):
+        values, rows = self.complete_reference()
+        key = ("clean", "bm25", "ndcg_5")
+        for malformed in ([.5], [.5, .5, .5], [float("nan"), .5], [-1., 2.]):
+            with self.subTest(sample=malformed), self.assertRaises(ValueError):
+                verify_scores({**values, key: malformed}, rows, 2)
+        del values[key]
+        with self.assertRaises(ValueError):
+            verify_scores(values, rows, 2)
+
+    def test_actual_archive_digest_and_matrix(self):
+        reference = read_reference()
+        rows = reference["rows"]
+        units = reference["provenance"]["queries"]
+        self.assertEqual(len(rows), 24)
+        self.assertEqual(units, 80)
+        # Structural and self-consistency check only: these constant vectors
+        # are not actual external per-query rankings or a new measured replay.
+        values = {(row["variant"], row["method"], metric): [row[metric]] * units
+                  for row in rows for metric in METRICS}
+        verify_scores(values, rows, units)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "summary.json"
+            changed.write_bytes(REFERENCE.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "archive has changed"):
+                read_reference(changed)
 
     def test_cli_fixture_and_missing_external_provenance(self):
         root = Path(__file__).resolve().parents[1]

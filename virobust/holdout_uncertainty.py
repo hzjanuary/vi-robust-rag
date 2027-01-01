@@ -22,6 +22,7 @@ CONTRASTS = (
     ("repair_rrf", "repair_bm25"),
 )
 REFERENCE = ROOT / "results/viequad-passage-holdout-cpu/summary.json"
+REFERENCE_SHA256 = "7cecfd3c8407427bf904076ae971fd6446d88b2d111cc975afc98582fa9d16ba"
 
 
 def paired_interval(candidate, baseline, resamples=RESAMPLES, seed=BOOTSTRAP_SEED):
@@ -60,8 +61,16 @@ def collect_scores(docs, queries):
     return values
 
 
+def read_reference(path=REFERENCE):
+    """Bind the current reanalysis to the original, unmodified archive bytes."""
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != REFERENCE_SHA256:
+        raise ValueError("frozen aggregate archive has changed")
+    return json.loads(content)
+
+
 def verify_reference(data, docs, all_queries, fingerprints):
-    reference = json.loads(REFERENCE.read_text())
+    reference = read_reference()
     provenance = reference["provenance"]
     source = json.loads((data / "source.json").read_text())
     if (fingerprints != provenance["data_fingerprints"] or
@@ -79,12 +88,26 @@ def verify_reference(data, docs, all_queries, fingerprints):
     return queries, split, reference["rows"]
 
 
-def verify_scores(values, reference_rows):
-    """Refuse new confidence intervals if the original quality estimates fail replay."""
+def verify_scores(values, reference_rows, units):
+    """Require every expected cell and paired unit before claiming replay."""
+    expected_rows = {(variant, method) for variant in VARIANTS for method in METHODS}
+    expected_values = {(variant, method, metric)
+                       for variant, method in expected_rows for metric in METRICS}
+    row_keys = [(row["variant"], row["method"]) for row in reference_rows]
+    if len(row_keys) != len(expected_rows) or set(row_keys) != expected_rows:
+        raise ValueError("incomplete or duplicate frozen aggregate cells")
+    if units < 2 or set(values) != expected_values:
+        raise ValueError("incomplete replay score matrix")
     for row in reference_rows:
         for metric in METRICS:
-            replay = statistics.mean(values[row["variant"], row["method"], metric])
-            if not math.isclose(replay, row[metric], abs_tol=1e-12, rel_tol=0):
+            sample = values[row["variant"], row["method"], metric]
+            target = row[metric]
+            if (len(sample) != units or
+                    any(not math.isfinite(x) or not 0 <= x <= 1 for x in sample) or
+                    not math.isfinite(target) or not 0 <= target <= 1):
+                raise ValueError("invalid replay score or paired unit count")
+            replay = statistics.mean(sample)
+            if not math.isclose(replay, target, abs_tol=1e-12, rel_tol=0):
                 raise ValueError("frozen aggregate quality replay differs")
 
 
@@ -108,7 +131,7 @@ def main():
             queries, split, reference_rows = verify_reference(args.data, docs, all_queries, fingerprints)
         values = collect_scores(docs, queries)
         if reference_rows is not None:
-            verify_scores(values, reference_rows)
+            verify_scores(values, reference_rows, len(queries))
         rows = []
         for variant in VARIANTS:
             for candidate, baseline in CONTRASTS:

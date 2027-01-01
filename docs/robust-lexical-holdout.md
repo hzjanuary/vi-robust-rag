@@ -90,8 +90,13 @@ BM25, folded BM25, and lexical RRF, and repair RRF minus repair BM25.
 
 This replays the already disclosed 80 groups, not a new holdout. It refuses
 a different input fingerprint, source manifest, group selection, changed
-retrieval protocol, or any quality mean that differs from the checked-in
-reference by more than 1e-12. It exports aggregate paired differences,
+retrieval protocol, changed reference archive bytes, missing or duplicate
+condition/method cells, unexpected paired unit counts, invalid score values,
+or any quality mean that differs from the checked-in reference by more than
+1e-12. The checked-in 24-row reference archive is SHA-256 pinned to
+`7cecfd3c8407427bf904076ae971fd6446d88b2d111cc975afc98582fa9d16ba`.
+This protects replay provenance; it does not independently validate the
+original measurement. It exports aggregate paired differences,
 marginal percentile intervals and counts of improved/tied/worsened units;
 no question text, group identities or per-query metric values are exported.
 The intervals are descriptive, condition on this fixed candidate corpus, and
